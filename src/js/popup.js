@@ -73,21 +73,17 @@ class PopupManager {
       });
     });
 
-    // Add popup icons to numbered tables ONLY (publications, projects, outreach)
-    // Explicitly exclude tables with no-numbers class
-    document.querySelectorAll('.numbered-table').forEach(table => {
-      // Skip tables with no-numbers class (education and experience sections)
-      if (table.classList.contains('no-numbers')) return;
-      
-      table.querySelectorAll('.content-col').forEach(item => {
-        // Skip if already has popup icon
-        if (item.querySelector('.popup-icon')) return;
-        
-        this.addPopupIcon(item, () => {
-          const title = item.textContent.replace('ⓘ', '').trim();
-          const content = this.getPublicationContent(title);
-          this.showPopup(title, content);
-        });
+    // Numbered tables (publications, presentations, projects): no automatic info icons.
+    // Only entries with a hand-placed <span class="popup-icon"> get one. Icons with a
+    // data-popup-type are handled above; plain ones show the "entry pending" note
+    // until their own content is written.
+    document.querySelectorAll('.numbered-table:not(.no-numbers) .popup-icon:not([data-popup-type])').forEach(icon => {
+      icon.title = 'View details';
+      icon.setAttribute('aria-label', 'View details');
+      icon.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        this.handleSpecialPopup('entry-pending');
       });
     });
 
