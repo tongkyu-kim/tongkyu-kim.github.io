@@ -798,10 +798,6 @@ class PopupManager {
               <td style="padding:8px 12px;border:1px solid var(--border);vertical-align:top;">Energy &amp; Environment</td>
               <td style="padding:8px 12px;border:1px solid var(--border);vertical-align:top;">May 2026</td>
             </tr>
-            <tr>
-              <td style="padding:8px 12px;border:1px solid var(--border);vertical-align:top;">Carbon Management</td>
-              <td style="padding:8px 12px;border:1px solid var(--border);vertical-align:top;">Jul. 2025</td>
-            </tr>
           </tbody>
         </table>
       `

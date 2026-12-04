@@ -55,8 +55,8 @@ All content is in `index.html`. The page has six `<section>` elements with corre
 | `education`   | Degrees and certificates |
 | `experience`  | Professional and other experience |
 | `publications`| Peer-reviewed articles, policy papers, working papers |
+| `presentations` | Conference presentations, invited talks, supporting roles |
 | `projects`    | Government, bilateral/multilateral, and corporate projects |
-| `presentations` | Conferences, speaking engagements |
 
 ---
 
