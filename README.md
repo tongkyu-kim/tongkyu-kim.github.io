@@ -29,8 +29,14 @@ To publish, push to the `main` branch of a GitHub repository named `<your-userna
 ```
 /
 ├── index.html              # All CV content lives here
+├── blog/
+│   ├── index.html          # Donkee's Blog: post cards, newest first
+│   ├── posts/              # One HTML page per post
+│   └── images/             # Post cover images
 ├── src/
 │   ├── css/
+│   │   ├── blog.css        # Blog styles
+│   │   ├── nav.css         # ABOUT dropdown (shared by all pages)
 │   │   └── popup.css       # Icon badges + popup modal styles
 │   ├── js/
 │   │   └── popup.js        # PopupManager class (all interactive logic)
@@ -47,7 +53,7 @@ To publish, push to the `main` branch of a GitHub repository named `<your-userna
 
 ## Sections
 
-All content is in `index.html`. The page has six `<section>` elements with corresponding navbar anchors:
+All content is in `index.html`. The page has six `<section>` elements, linked from the ABOUT dropdown in the navbar:
 
 | Section ID    | Content |
 |---------------|---------|

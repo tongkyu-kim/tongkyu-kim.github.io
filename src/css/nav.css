@@ -1,0 +1,35 @@
+/* ABOUT dropdown in the navbar. Shared by index.html and the blog pages. */
+.navbar .has-dropdown { position: relative; }
+.navbar .dropdown {
+  position: absolute;
+  top: 100%;
+  left: -20px;
+  display: block;
+  min-width: 200px;
+  padding: 8px 0;
+  background: #f2f2f0;
+  border: 1px solid #cccccc;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  visibility: hidden;
+}
+.navbar .has-dropdown:hover .dropdown,
+.navbar .has-dropdown:has(:focus-visible) .dropdown { /* keyboard; closes after a mouse click */
+  visibility: visible;
+}
+.navbar .dropdown li { display: block; }
+.navbar .dropdown a {
+  display: block;
+  padding: 10px 20px;
+  font-size: 0.95rem;
+  border-bottom: none;
+}
+.navbar .dropdown a:hover,
+.navbar .dropdown a:focus,
+.navbar .dropdown a.active {
+  border-bottom: none;
+  color: #000000;
+  background: #e4e4e1;
+}
+@media (max-width: 900px) {
+  .navbar .dropdown { left: 0; }
+}

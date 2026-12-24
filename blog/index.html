@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Donkee&#39;s Blog - Tongkyu Kim</title>
+  <meta name="description" content="Thoughts and small research pet projects by Tongkyu Kim.">
+  <meta name="robots" content="noindex"><!-- PLACEHOLDER: remove when real content replaces the filler -->
+  <link rel="icon" type="image/png" href="../src/icons/TK-3.png">
+  <link rel="stylesheet" href="../src/css/blog.css">
+  <link rel="stylesheet" href="../src/css/nav.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-content">
+      <ul>
+        <li class="has-dropdown">
+          <a href="../index.html#profile">About</a>
+          <ul class="dropdown">
+            <li><a href="../index.html#profile">Profile</a></li>
+            <li><a href="../index.html#education">Education</a></li>
+            <li><a href="../index.html#experience">Experience</a></li>
+            <li><a href="../index.html#publications">Publications</a></li>
+            <li><a href="../index.html#presentations">Presentations</a></li>
+            <li><a href="../index.html#projects">Projects</a></li>
+          </ul>
+        </li>
+        <li><a href="../blog/index.html" class="active">Blog</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main class="blog-container">
+    <header class="blog-header">
+      <h1>Donkee's Blog</h1>
+      <p>A place to share some thoughts and small research pet projects. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+    </header>
+    <div class="blog-filters" role="group" aria-label="Filter posts by category">
+      <button type="button" data-filter="all" aria-pressed="true">All Posts</button>
+      <button type="button" data-filter="thoughts" aria-pressed="false">Thoughts</button>
+      <button type="button" data-filter="pet-projects" aria-pressed="false">Pet Projects</button>
+    </div>
+    <div class="post-grid">
+      <!-- Newest post first. One <article class="post-card"> per post. -->
+      <article class="post-card" data-category="thoughts">
+        <a class="post-card-image" href="posts/sample-thought.html" tabindex="-1" aria-hidden="true"><img src="images/sample-thought.svg" alt=""></a>
+        <div class="post-card-body">
+          <h2><a href="posts/sample-thought.html">Sample Post: A Short Thought</a></h2>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+          <div class="post-card-meta"><time datetime="2026-12-24">December 24, 2026</time><span>Thoughts</span></div>
+        </div>
+      </article>
+
+      <article class="post-card" data-category="pet-projects">
+        <a class="post-card-image" href="posts/sample-pet-project.html" tabindex="-1" aria-hidden="true"><img src="images/sample-pet-project.svg" alt=""></a>
+        <div class="post-card-body">
+          <h2><a href="posts/sample-pet-project.html">Sample Post: A Small Research Pet Project</a></h2>
+          <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+          <div class="post-card-meta"><time datetime="2026-12-24">December 24, 2026</time><span>Pet Projects</span></div>
+        </div>
+      </article>
+
+      <article class="post-card" data-category="thoughts">
+        <a class="post-card-image" href="posts/sample-reading-note.html" tabindex="-1" aria-hidden="true"><img src="images/sample-reading-note.svg" alt=""></a>
+        <div class="post-card-body">
+          <h2><a href="posts/sample-reading-note.html">Sample Post: Something I Have Been Thinking About</a></h2>
+          <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.</p>
+          <div class="post-card-meta"><time datetime="2026-12-24">December 24, 2026</time><span>Thoughts</span></div>
+        </div>
+      </article>
+    </div>
+  </main>
+  <script>
+    const buttons = document.querySelectorAll('.blog-filters button');
+    buttons.forEach(button => button.addEventListener('click', () => {
+      buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+      document.querySelectorAll('.post-card').forEach(card => {
+        card.hidden = button.dataset.filter !== 'all' && card.dataset.category !== button.dataset.filter;
+      });
+    }));
+  </script>
+</body>
+</html>

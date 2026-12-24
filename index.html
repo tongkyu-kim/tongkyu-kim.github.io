@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Museo+Sans:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="src/css/popup.css">
+  <link rel="stylesheet" href="src/css/nav.css">
   <link rel="icon" type="image/png" href="src/icons/TK-3.png">
   <style>
     :root {
@@ -176,6 +177,7 @@
     }
     section {
       margin-bottom: 56px;
+      scroll-margin-top: 80px; /* keep headings clear of the sticky navbar when linked from the blog */
     }
     section h2 {
       font-size: 1.5rem;
@@ -365,12 +367,18 @@
   <nav class="navbar">
     <div class="navbar-content">
       <ul>
-        <li><a href="#profile">Profile</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#publications">Publications</a></li>
-        <li><a href="#presentations">Presentations</a></li>
-        <li><a href="#projects">Projects</a></li>
+        <li class="has-dropdown">
+          <a href="#profile" class="active">About</a>
+          <ul class="dropdown">
+            <li><a href="#profile">Profile</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#publications">Publications</a></li>
+            <li><a href="#presentations">Presentations</a></li>
+            <li><a href="#projects">Projects</a></li>
+          </ul>
+        </li>
+        <li><a href="blog/index.html">Blog</a></li>
       </ul>
     </div>
   </nav>
@@ -580,7 +588,7 @@
     // Navigation highlighting based on current section
     function updateActiveNavigation() {
       const sections = document.querySelectorAll('section[id]');
-      const navLinks = document.querySelectorAll('.navbar a[href^="#"]');
+      const navLinks = document.querySelectorAll('.navbar .dropdown a[href^="#"]');
       const navbar = document.querySelector('.navbar');
       const navbarHeight = navbar.offsetHeight;
       
