@@ -51,6 +51,15 @@ class PopupManager {
   }
 
   addClickListeners() {
+    // CV popup button
+    const cvBtn = document.getElementById('cv-popup-btn');
+    if (cvBtn) {
+      cvBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        this.showCVPopup();
+      });
+    }
+
     // Handle existing popup icons with data-popup-type attribute
     document.querySelectorAll('.popup-icon[data-popup-type]').forEach(icon => {
       icon.addEventListener('click', (e) => {
@@ -331,8 +340,27 @@ class PopupManager {
     document.body.style.overflow = 'hidden'; // Prevent background scrolling
   }
 
+  showCVPopup() {
+    const titleElement = this.overlay.querySelector('.popup-title');
+    const bodyElement = this.overlay.querySelector('.popup-body');
+    const logoContainer = this.overlay.querySelector('.popup-logo-container');
+    const popupContent = this.overlay.querySelector('.popup-content');
+
+    logoContainer.style.display = 'none';
+    titleElement.textContent = 'Curriculum Vitae';
+    bodyElement.innerHTML = `
+      <p style="margin:0 0 12px;text-align:right;"><a href="src/pdf/Curriculum%20vitae.pdf" target="_blank" rel="noopener noreferrer">Open PDF in a new tab</a></p>
+      <iframe src="src/pdf/Curriculum%20vitae.pdf" title="Curriculum Vitae" style="width:100%;height:70vh;border:none;display:block;"></iframe>
+    `;
+    popupContent.classList.add('pdf-popup');
+
+    this.overlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
   closePopup() {
     this.overlay.classList.remove('active');
+    this.overlay.querySelector('.popup-content').classList.remove('pdf-popup');
     document.body.style.overflow = ''; // Restore scrolling
   }
 

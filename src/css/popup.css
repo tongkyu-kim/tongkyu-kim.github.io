@@ -401,6 +401,13 @@
   position: relative;
 }
 
+/* PDF popup - wider modal for document viewing */
+.popup-content.pdf-popup {
+  max-width: 80vw;
+  width: 80vw;
+  max-height: 92vh;
+}
+
 /* Responsive design for popups */
 @media (max-width: 900px) {
   .popup-content {
@@ -415,5 +422,11 @@
   
   .popup-body {
     font-size: 1rem;
+  }
+
+  .popup-content.pdf-popup {
+    max-width: 95vw;
+    width: 95vw;
+    padding: 16px;
   }
 }
