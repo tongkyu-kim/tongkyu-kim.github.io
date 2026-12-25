@@ -13,7 +13,8 @@ Figures captioned "Figure 1a.", "Figure 1b." and so on, one after the other, sha
 the page and slide. A "Note." right after a figure caption stays with that figure.
 Images that follow each other with no text between them slide too, above one shared
 caption. Images may also have no caption. A photo right after a
-"Note:" joins the photos above that note. In a slider, the
+"Note:" joins the photos above that note, and images right after the caption of a numbered
+figure join that figure, above its caption. In a slider, the
 first photo is as wide as the text and the others take its height. In fieldnotes, photos are
 collapsed under a "photos" line until the reader opens them. Photos are saved as JPG, figures as lossless WebP.
 Phrases in POST_LINKS link to another post of the blog.
@@ -117,7 +118,8 @@ def save_image(drawing):
 
 def place_images(caption=''):
     """Put the waiting images on the page: one as a figure, several as a slider."""
-    if pending and not caption and out and out[-1].startswith('<figure class="photo-group"') and '<figcaption>' in out[-1]:
+    numbered = pending and not caption and out and re.match(r'<figure>.*?<figcaption><strong>Figure \d+\.', out[-1], re.S)
+    if numbered or pending and not caption and out and out[-1].startswith('<figure class="photo-group"') and '<figcaption>' in out[-1]:
         # photos right after a captioned photo, with no text between, join it above its caption
         before = out.pop()
         pending[:0] = re.findall(r'<img [^>]*>', before)
@@ -132,7 +134,7 @@ def place_images(caption=''):
         slides = '\n        '.join(f'<div class="slide">{tag}</div>' for tag in pending)
         # the first photo is as wide as the text; the others take its height
         width, height = map(int, re.search(r'width="(\d+)" height="(\d+)"', pending[0]).groups())
-        out.append(f'<figure class="photo-group" style="--frame: {width} / {min(height, width)}">\n        <div class="figure-slider"><div class="figure-track">\n        {slides}\n        </div></div>{caption}\n      </figure>')
+        out.append(f'<figure class="photo-group{" figure-group" if numbered else ""}" style="--frame: {width} / {min(height, width)}">\n        <div class="figure-slider"><div class="figure-track">\n        {slides}\n        </div></div>{caption}\n      </figure>')
     pending.clear()
 
 
@@ -173,7 +175,7 @@ for el in body:
     if not text:
         continue
     if pending:
-        captioned = re.match(r'Figure \d|Notes?[.:]', text)
+        captioned = re.match(r'Figure \d+[a-z]?[.:]|Notes?[.:]', text)
         place_images(inline(p) if captioned else '')
         if captioned:
             continue
