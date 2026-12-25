@@ -7,8 +7,8 @@
   <meta name="description" content="Thoughts and small research pet projects by Tongkyu Kim.">
   <meta name="robots" content="noindex"><!-- PLACEHOLDER: remove when real content replaces the filler -->
   <link rel="icon" type="image/png" href="../src/icons/TK-3.png">
-  <link rel="stylesheet" href="../src/css/blog.css">
-  <link rel="stylesheet" href="../src/css/nav.css">
+  <link rel="stylesheet" href="../src/css/blog.css?v=3d997dea">
+  <link rel="stylesheet" href="../src/css/nav.css?v=09000404">
 </head>
 <body>
   <nav class="navbar">
@@ -49,6 +49,15 @@
     <header class="blog-header category-header" hidden><h1></h1><p></p></header>
     <div class="post-grid">
       <!-- Shown in this order: newest first; "Why I Choose to Keep a Blog" is the first ever post and always stays last. One <article class="post-card"> per post. -->
+      <article class="post-card" data-category="experiments">
+        <a class="post-card-image" href="posts/ai-peer-reviewer.html" tabindex="-1" aria-hidden="true"><img src="images/ai-peer-reviewer-thumbnail.jpg" alt=""></a>
+        <div class="post-card-body">
+          <h2><a href="posts/ai-peer-reviewer.html">Peer Reviewing the AI Peer Reviewer</a></h2>
+          <p>For all the effort I put into having AI assess the quality of my research, I have spent surprisingly little time assessing the quality of its judgement.</p>
+          <div class="post-card-meta"><time datetime="2026-12">December 2026</time><span>Experiments</span></div>
+        </div>
+      </article>
+
       <article class="post-card" data-category="experiments">
         <a class="post-card-image" href="posts/what-journals-matter.html" tabindex="-1" aria-hidden="true"><img src="images/what-journals-matter-thumbnail.jpg" alt=""></a>
         <div class="post-card-body">
@@ -139,6 +148,6 @@
     window.addEventListener('hashchange', showPosts);
     showPosts();
   </script>
-  <script src="../src/js/nav.js"></script>
+  <script src="../src/js/nav.js?v=a55c2a31"></script>
 </body>
 </html>

@@ -27,7 +27,7 @@ from docx.table import Table
 from docx.text.hyperlink import Hyperlink
 from docx.text.paragraph import Paragraph
 from PIL import Image
-import related
+import related, version_assets
 
 # Links in the drafts that donkee replaced on the website
 REPLACED_LINKS = {
@@ -219,6 +219,11 @@ while i < len(out):
         out[i:j] = ['<div class="figure-slider"><div class="figure-track">\n      ' + '\n      '.join(out[i:j]) + '\n      </div></div>']
     i += 1
 
+# A references heading with nothing under it yet is left out
+if refs and out[-1] == '<h2>References</h2>':
+    del out[-2:]
+    refs = False
+
 # Give each reference an id and link its citations in the text to it
 if refs:
     start = out.index('<section class="references">')
@@ -252,7 +257,7 @@ if refs:
         # an organisation may be cited by its initials, e.g. (UN, 2026) for United Nations
         initials = ''.join(w[0] for w in name.split() if w[0].isupper()) if not given and ' ' in name else ''
         names = '(?:' + '|'.join(re.escape(n) for n in (name, initials) if n) + ')'
-        cite = re.compile(r'(?<![\w>-])' + names + r'(?: et al\.| (?:and|&amp;) [^\s(,<]+)?(?: \(' + year + r'(?:, [^)<]*)?\)|, ' + year + r'(?!\w))(?![^<]*</a>)')
+        cite = re.compile(r'(?:(?<=<p>)|(?<![\w>-]))' + names + r'(?: et al\.| (?:and|&amp;) [^\s(,<]+)?(?: \(' + year + r'(?:, [^)<]*)?\)|, ' + year + r'(?!\w))(?![^<]*</a>)')
         found = 0
         for j in range(start):
             for pattern in (full_name, cite):
@@ -291,4 +296,5 @@ if thumbnail:
         index.write_text(listing, encoding='utf-8', newline='\r\n')
     print('thumbnail set on the card' if n else 'WARNING, thumbnail saved but there is no card yet in blog/index.html')
 related.main()
+version_assets.main()
 print(f'{slug}: {images} images, {sum(o.startswith("<h2") for o in out)} headings, {len(out)} blocks')
