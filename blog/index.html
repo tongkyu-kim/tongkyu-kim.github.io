@@ -14,69 +14,131 @@
   <nav class="navbar">
     <div class="navbar-content">
       <ul>
-        <li class="has-dropdown">
-          <a href="../index.html#profile">About</a>
-          <ul class="dropdown">
-            <li><a href="../index.html#profile">Profile</a></li>
-            <li><a href="../index.html#education">Education</a></li>
-            <li><a href="../index.html#experience">Experience</a></li>
-            <li><a href="../index.html#publications">Publications</a></li>
-            <li><a href="../index.html#presentations">Presentations</a></li>
-            <li><a href="../index.html#projects">Projects</a></li>
-          </ul>
+        <li class="has-sections">
+          <a href="../index.html">About</a>
+          <div class="tab-sections">
+            <ul>
+              <li><a href="../index.html#education">Education</a></li>
+              <li><a href="../index.html#experience">Experience</a></li>
+              <li><a href="../index.html#publications">Publications</a></li>
+              <li><a href="../index.html#presentations">Presentations</a></li>
+              <li><a href="../index.html#projects">Projects</a></li>
+            </ul>
+          </div>
         </li>
-        <li><a href="../blog/index.html" class="active">Blog</a></li>
+        <li class="has-sections open">
+          <a href="#all" class="active">Blog</a>
+          <div class="tab-sections">
+            <ul>
+              <li><a href="#thoughts">Thoughts</a></li>
+              <li><a href="#experiments">Experiments</a></li>
+              <li><a href="#fieldnotes">Fieldnotes</a></li>
+            </ul>
+          </div>
+        </li>
       </ul>
     </div>
   </nav>
   <main class="blog-container">
     <header class="blog-header">
       <h1>Donkee's Blog</h1>
-      <p>A place to share some thoughts and small research pet projects. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+      <p>For much of my childhood, I went by the nickname donkee. A rather unfortunate combination of my Korean name, 동규 (/dɔŋ.ɡjuː/), and Yankee, the nickname was a playful reference to my upbringing between Korea and the United States. I eventually retired it upon entering professional life, for reasons that are perhaps self-explanatory. Yet, I find it difficult to think of a name that better captures the duality of who I am.</p>
+      <p>While much of my academic and professional life is governed by rigid conventions of language and methodology, I have found that ideas benefit from a little room to wander. There is, I think, considerable value in entertaining ideas without the pressure of having to perfect them. This is, in large part, <a href="posts/why-i-keep-a-blog.html"><em>why I keep a blog</em></a>.</p>
+      <p>Here, I go by donkee again, with a little more freedom to play around with ideas, experiment with different ways of exploring and expressing them, and see where curiosity leads.</p>
     </header>
-    <div class="blog-filters" role="group" aria-label="Filter posts by category">
-      <button type="button" data-filter="all" aria-pressed="true">All Posts</button>
-      <button type="button" data-filter="thoughts" aria-pressed="false">Thoughts</button>
-      <button type="button" data-filter="pet-projects" aria-pressed="false">Pet Projects</button>
-    </div>
+    <header class="blog-header category-header" hidden><h1></h1><p></p></header>
     <div class="post-grid">
-      <!-- Newest post first. One <article class="post-card"> per post. -->
-      <article class="post-card" data-category="thoughts">
-        <a class="post-card-image" href="posts/sample-thought.html" tabindex="-1" aria-hidden="true"><img src="images/sample-thought.svg" alt=""></a>
+      <!-- Shown in this order: newest first; "Why I Choose to Keep a Blog" is the first ever post and always stays last. One <article class="post-card"> per post. -->
+      <article class="post-card" data-category="experiments">
+        <a class="post-card-image" href="posts/what-journals-matter.html" tabindex="-1" aria-hidden="true"><img src="images/what-journals-matter-thumbnail.jpg" alt=""></a>
         <div class="post-card-body">
-          <h2><a href="posts/sample-thought.html">Sample Post: A Short Thought</a></h2>
-          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
-          <div class="post-card-meta"><time datetime="2026-12-24">December 24, 2026</time><span>Thoughts</span></div>
+          <h2><a href="posts/what-journals-matter.html">What Journals Matter?</a></h2>
+          <p>Which journals are considered prestigious? Is it appropriate to mention journal rankings on a CV? Should I list the journals I have published in when introducing myself?</p>
+          <div class="post-card-meta"><time datetime="2026-11">November 2026</time><span>Experiments</span></div>
         </div>
       </article>
 
-      <article class="post-card" data-category="pet-projects">
-        <a class="post-card-image" href="posts/sample-pet-project.html" tabindex="-1" aria-hidden="true"><img src="images/sample-pet-project.svg" alt=""></a>
+      <article class="post-card" data-category="fieldnotes">
+        <a class="post-card-image" href="posts/stranded-in-kuwait.html" tabindex="-1" aria-hidden="true"><img src="images/stranded-in-kuwait-thumbnail.jpg" alt=""></a>
         <div class="post-card-body">
-          <h2><a href="posts/sample-pet-project.html">Sample Post: A Small Research Pet Project</a></h2>
-          <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
-          <div class="post-card-meta"><time datetime="2026-12-24">December 24, 2026</time><span>Pet Projects</span></div>
+          <h2><a href="posts/stranded-in-kuwait.html">Some Business Trips are Awesome. Some Are Not</a></h2>
+          <p>Shortly after checking into our hotel, I received an emergency alert informing me that war had broken out in the Gulf.</p>
+          <div class="post-card-meta"><time datetime="2026-03">March 2026</time><span>Fieldnotes</span></div>
+        </div>
+      </article>
+
+      <article class="post-card" data-category="fieldnotes">
+        <a class="post-card-image" href="posts/stranded-in-rome.html" tabindex="-1" aria-hidden="true"><img src="images/stranded-in-rome-thumbnail.jpg" alt=""></a>
+        <div class="post-card-body">
+          <h2><a href="posts/stranded-in-rome.html">Most Business Trips Are Boring. Some Are Awesome</a></h2>
+          <p>There was, I thought, a certain irony in having travelled halfway across the world to discuss climate change, only to find myself stranded by the weather.</p>
+          <div class="post-card-meta"><time datetime="2024-11">November 2024</time><span>Fieldnotes</span></div>
         </div>
       </article>
 
       <article class="post-card" data-category="thoughts">
-        <a class="post-card-image" href="posts/sample-reading-note.html" tabindex="-1" aria-hidden="true"><img src="images/sample-reading-note.svg" alt=""></a>
+        <a class="post-card-image" href="posts/why-i-keep-a-blog.html" tabindex="-1" aria-hidden="true"><img src="images/why-i-keep-a-blog-thumbnail.jpg" alt=""></a>
         <div class="post-card-body">
-          <h2><a href="posts/sample-reading-note.html">Sample Post: Something I Have Been Thinking About</a></h2>
-          <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.</p>
-          <div class="post-card-meta"><time datetime="2026-12-24">December 24, 2026</time><span>Thoughts</span></div>
+          <h2><a href="posts/why-i-keep-a-blog.html">Why I Choose to Keep a Blog</a></h2>
+          <p>The unfortunate thing about having so many thoughts is how quickly they evaporate. Somewhere along the way, I realized that I ought to start writing some of them down.</p>
+          <div class="post-card-meta"><span>Updated <time datetime="2026-12">December 2026</time></span><span>Thoughts</span></div>
         </div>
       </article>
     </div>
+    <p class="post-empty" hidden>No posts here yet.</p>
+    <nav class="blog-pages" aria-label="Blog pages" hidden></nav>
   </main>
   <script>
-    const buttons = document.querySelectorAll('.blog-filters button');
-    buttons.forEach(button => button.addEventListener('click', () => {
-      buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
-      document.querySelectorAll('.post-card').forEach(card => {
-        card.hidden = button.dataset.filter !== 'all' && card.dataset.category !== button.dataset.filter;
+    // BLOG shows every post, five to a page: #all (page 1), #page-2, #page-3 and so on.
+    // The subtabs show all posts of one category: #thoughts, #experiments, #fieldnotes.
+    const PER_PAGE = 5; // also the number of grid rows in .paged .post-grid, blog.css
+    const NOTES = {
+      '#thoughts': 'Personal reflections on ideas, values, and questions I find myself returning to.',
+      '#experiments': 'Small pet projects driven by curiosity, often involving data and a little methodological tinkering.',
+      '#fieldnotes': 'Observations and anecdotes drawn from work, travel, and everyday encounters.'
+    };
+    const subtabs = document.querySelectorAll('.has-sections.open .tab-sections a');
+    const cards = [...document.querySelectorAll('.post-card')];
+    const intro = document.querySelector('.blog-header');
+    const categoryHeader = document.querySelector('.category-header');
+    const pageBar = document.querySelector('.blog-pages');
+    const pageCount = Math.ceil(cards.length / PER_PAGE);
+    for (let n = 1; n <= pageCount; n += 1) {
+      const link = document.createElement('a');
+      link.href = n === 1 ? '#all' : '#page-' + n;
+      link.textContent = n;
+      link.setAttribute('aria-label', 'Page ' + n);
+      pageBar.append(link);
+    }
+    function showPosts() {
+      const category = [...subtabs].find(link => link.hash === location.hash);
+      const asked = Number((location.hash.match(/^#page-(\d+)$/) || [])[1]) || 1;
+      const page = Math.min(Math.max(asked, 1), Math.max(pageCount, 1));
+      document.body.classList.toggle('paged', !category);
+      intro.hidden = Boolean(category);
+      categoryHeader.hidden = !category;
+      if (category) {
+        categoryHeader.querySelector('h1').textContent = category.textContent;
+        categoryHeader.querySelector('p').textContent = NOTES[category.hash];
+      }
+      subtabs.forEach(link => link.classList.toggle('active', link === category));
+      cards.forEach((card, i) => {
+        card.hidden = category
+          ? '#' + card.dataset.category !== category.hash
+          : Math.floor(i / PER_PAGE) + 1 !== page;
       });
-    }));
+      [...pageBar.children].forEach((link, i) => {
+        link.classList.toggle('active', i + 1 === page);
+        if (i + 1 === page) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      });
+      pageBar.hidden = Boolean(category) || pageCount < 2;
+      document.querySelector('.post-empty').hidden = cards.some(card => !card.hidden);
+      window.scrollTo(0, 0);
+    }
+    window.addEventListener('hashchange', showPosts);
+    showPosts();
   </script>
+  <script src="../src/js/nav.js"></script>
 </body>
 </html>

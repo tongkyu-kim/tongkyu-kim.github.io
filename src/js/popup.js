@@ -349,8 +349,8 @@ class PopupManager {
     logoContainer.style.display = 'none';
     titleElement.textContent = 'Curriculum Vitae';
     bodyElement.innerHTML = `
-      <p style="margin:0 0 12px;text-align:right;"><a href="src/pdf/Curriculum%20vitae.pdf" target="_blank" rel="noopener noreferrer">Open PDF in a new tab</a></p>
-      <iframe src="src/pdf/Curriculum%20vitae.pdf" title="Curriculum Vitae" style="width:100%;height:70vh;border:none;display:block;"></iframe>
+      <p><a href="src/pdf/Curriculum%20vitae.pdf" target="_blank" rel="noopener noreferrer">Open PDF in a new tab</a></p>
+      <iframe src="src/pdf/Curriculum%20vitae.pdf#toolbar=0&navpanes=0&view=FitH" title="Curriculum Vitae"></iframe>
     `;
     popupContent.classList.add('pdf-popup');
 

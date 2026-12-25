@@ -401,11 +401,25 @@
   position: relative;
 }
 
-/* PDF popup - wider modal for document viewing */
+/* PDF popup: the frame is sized to show one full US Letter page (8.5 x 11) of the CV */
 .popup-content.pdf-popup {
-  max-width: 80vw;
-  width: 80vw;
-  max-height: 92vh;
+  --page-h: min(calc(96vh - 120px), calc((94vw - 60px) * 11 / 8.5));
+  box-sizing: border-box;
+  width: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 16px 20px 20px;
+}
+.pdf-popup .popup-header { margin-bottom: 4px; padding-bottom: 0; }
+.pdf-popup .popup-title { margin-bottom: 0; }
+.pdf-popup .popup-title::after { margin-top: 8px; }
+.pdf-popup .popup-body p { margin: 0 0 6px; font-size: 0.8rem; text-align: right; }
+.pdf-popup iframe {
+  display: block;
+  width: calc(var(--page-h) * 8.5 / 11 + 18px); /* 18px: the PDF viewer's scrollbar */
+  height: var(--page-h);
+  border: none;
 }
 
 /* Responsive design for popups */
@@ -422,11 +436,5 @@
   
   .popup-body {
     font-size: 1rem;
-  }
-
-  .popup-content.pdf-popup {
-    max-width: 95vw;
-    width: 95vw;
-    padding: 16px;
   }
 }

@@ -1,35 +1,77 @@
-/* ABOUT dropdown in the navbar. Shared by index.html and the blog pages. */
-.navbar .has-dropdown { position: relative; }
-.navbar .dropdown {
-  position: absolute;
-  top: 100%;
-  left: -20px;
-  display: block;
-  min-width: 200px;
-  padding: 8px 0;
+/* Navbar, shared by every page so that it does not move when the page changes.
+   ABOUT and BLOG each have a row of subtabs, open (.open) only on their own pages; nav.js slides them. */
+
+/* Always reserve the scrollbar, on every page: otherwise vw widths differ and the page shifts sideways */
+html { overflow-y: scroll; }
+
+.navbar {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  box-sizing: border-box;
   background: #f2f2f0;
-  border: 1px solid #cccccc;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  visibility: hidden;
+  border-bottom: 1px solid #cccccc;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
-.navbar .has-dropdown:hover .dropdown,
-.navbar .has-dropdown:has(:focus-visible) .dropdown { /* keyboard; closes after a mouse click */
-  visibility: visible;
+.navbar-content { width: 70vw; }
+.navbar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 24px;
 }
-.navbar .dropdown li { display: block; }
-.navbar .dropdown a {
+.navbar a {
   display: block;
-  padding: 10px 20px;
-  font-size: 0.95rem;
-  border-bottom: none;
+  padding: 20px 0 18px;
+  color: #5e717d;
+  font-size: 1.1rem;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  text-decoration: none;
+  text-transform: uppercase;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
 }
-.navbar .dropdown a:hover,
-.navbar .dropdown a:focus,
-.navbar .dropdown a.active {
-  border-bottom: none;
-  color: #000000;
-  background: #e4e4e1;
+/* :focus-visible, not :focus: a clicked link must not keep the highlight */
+.navbar a:hover, .navbar a:focus-visible, .navbar a.active { border-bottom-color: #5e717d; }
+
+.navbar .has-sections { display: flex; align-items: center; }
+.navbar .tab-sections { width: 0; overflow: hidden; visibility: hidden; }
+.navbar .open .tab-sections { width: auto; visibility: visible; }
+.navbar .tab-sections ul {
+  width: max-content;
+  margin-left: 24px;
+  padding: 0 24px;
+  border: solid #cccccc;
+  border-width: 0 1px;
+}
+.navbar .has-sections:last-child .tab-sections ul { border-right: none; }
+.navbar .tab-sections a { padding: 4px 0; font-size: 0.85rem; }
+.navbar .tab-sections a.active { color: #000000; }
+
+/* Narrow screens: tabs on the first row, subtabs on a second row that scrolls sideways */
+@media (max-width: 1250px) {
+  .navbar-content > ul { flex-wrap: wrap; gap: 0 24px; }
+  .navbar-content > ul > li > a { padding: 10px 0 6px; }
+  .navbar .has-sections { display: contents; }
+  .navbar .tab-sections { order: 1; width: 100%; height: 0; }
+  .navbar .open .tab-sections { width: 100%; height: auto; }
+  .navbar .tab-sections ul {
+    width: auto;
+    margin: 0;
+    padding: 6px 0 8px;
+    border: none;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
 }
 @media (max-width: 900px) {
-  .navbar .dropdown { left: 0; }
+  .navbar-content { width: 90vw; }
 }
