@@ -74,4 +74,5 @@ html { overflow-y: scroll; }
 }
 @media (max-width: 900px) {
   .navbar-content { width: 90vw; }
+  .navbar .has-sections:first-child .tab-sections { display: none; } /* no ABOUT subtabs on phones and tablets */
 }

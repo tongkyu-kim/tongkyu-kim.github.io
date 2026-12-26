@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Museo+Sans:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="src/css/popup.css?v=cd2c76f1">
-  <link rel="stylesheet" href="src/css/nav.css?v=09000404">
+  <link rel="stylesheet" href="src/css/nav.css?v=f8b8fea9">
   <link rel="icon" type="image/png" href="src/icons/TK-3.png">
   <style>
     :root {
@@ -283,7 +283,11 @@
       }
       .profile-info h1 {
         font-size: min(2.7rem, 10.5vw); /* keeps the name on one line */
+        text-align: center;
       }
+      .profile-info h1 span { display: block; margin-top: 6px; } /* Korean name on its own line */
+      .profile-section > .profile-info > div:first-of-type { justify-content: center; padding-left: 0; }
+      .sns-links { justify-content: center; margin-left: 0; }
     }
     /* Phones and tablets: education and experience entries use the full width, with the date and buttons on a line below */
     @media (max-width: 900px) {
