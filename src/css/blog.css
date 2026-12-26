@@ -194,7 +194,7 @@ body:not(.paged) .post-card-meta { font-size: calc(0.85rem - 1pt); }
 /* Images added to a numbered figure: same white box as the other figures */
 .figure-group .slide { box-sizing: border-box; padding: 16px; background: white; border: 1px solid #c8c8c8; }
 .figure-group .slide img { display: block; margin: 0 auto; }
-/* Fieldnote photos: a "---- photos ----" line that opens and closes them */
+/* Fieldnote photos: a "---- photos ----" line that opens and closes them. Also used for "Read the ... in English" */
 .photos { margin: 28px 0; interpolate-size: allow-keywords; }
 .photos summary { display: flex; align-items: center; gap: 16px; padding: 6px 0; color: var(--slate); cursor: pointer; list-style: none; }
 .photos summary::-webkit-details-marker { display: none; }

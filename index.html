@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tongkyu Kim - CV</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Museo+Sans:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="src/css/popup.css?v=4a14fc32">
+  <link rel="stylesheet" href="src/css/popup.css?v=cd2c76f1">
   <link rel="stylesheet" href="src/css/nav.css?v=09000404">
   <link rel="icon" type="image/png" href="src/icons/TK-3.png">
   <style>
@@ -255,8 +255,8 @@
     }
     @media (max-width: 900px) {
       .container {
-        width: 98vw;
-        padding: 18px 6vw;
+        width: 90vw; /* same side margins as the navbar and the blog */
+        padding: 18px 0;
       }
       .title-section {
         padding: 20px 6vw 15px 6vw;
@@ -268,15 +268,46 @@
         font-size: 1rem;
       }
       .profile-section {
-        min-height: calc(100vh - 56px); /* adjust for mobile navbar height */
+        min-height: 0;
         flex-direction: column;
-        align-items: flex-start;
+        align-items: stretch;
         gap: 18px;
+        padding-top: 14px;
+        margin-bottom: 40px;
+        transform: none; /* otherwise the photo slides under the navbar */
       }
       .profile-photo {
         width: 300px;
         height: 300px;
+        align-self: center;
       }
+      .profile-info h1 {
+        font-size: min(2.7rem, 10.5vw); /* keeps the name on one line */
+      }
+    }
+    /* Phones and tablets: education and experience entries use the full width, with the date and buttons on a line below */
+    @media (max-width: 900px) {
+      .no-numbers, .no-numbers tbody { display: block; }
+      .no-numbers tr {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        margin-bottom: 14px;
+      }
+      .numbered-table.no-numbers .content-col {
+        grid-column: 1 / -1;
+        width: auto;
+        padding-left: 23px;
+        text-indent: -23px; /* wrapped lines start after the dash */
+      }
+      .no-numbers .date-col {
+        width: auto;
+        padding-left: 23px;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+      .no-numbers .icon-col { width: auto; }
+      #publications h2 span { display: block; margin: 6px 0 0 !important; line-height: 1.5; letter-spacing: 0; }
     }
     .cv-btn:hover {
       background-color: #003366 !important;

@@ -16,7 +16,8 @@ caption. Images may also have no caption. A photo right after a
 "Note:" joins the photos above that note, and images right after the caption of a numbered
 figure join that figure, above its caption. In a slider, the
 first photo is as wide as the text and the others take its height. In fieldnotes, photos are
-collapsed under a "photos" line until the reader opens them. Photos are saved as JPG, figures as lossless WebP.
+collapsed under a "photos" line until the reader opens them. A section headed
+"Read the ... in English" is collapsed under its heading in the same way. Photos are saved as JPG, figures as lossless WebP.
 Phrases in POST_LINKS link to another post of the blog.
 Citations in the text, such as Spence (1973), (Spence, 1973) or Ian Shapiro (2004), scroll to
 their reference. A Word link in the text to a work in the references is not kept there: it moves to
@@ -209,6 +210,13 @@ if category == 'fieldnotes':
         if o.startswith('<figure class="photo-group"'):
             out[i] = '<details class="photos">\n      <summary>photos</summary>\n      ' + o.replace('<img ', '<img loading="lazy" ') + '\n      </details>'
 
+# A section headed "Read the ... in English" is collapsed the same way, up to the next heading
+for i, o in enumerate(out):
+    if re.match(r'<h2>Read the [^<]* in English</h2>$', o):
+        j = next((k for k in range(i + 1, len(out)) if out[k].startswith(('<h2', '<section'))), len(out))
+        out[i:j] = ['<details class="photos">\n      <summary>' + o[4:-5] + '</summary>\n      ' + '\n      '.join(out[i + 1:j]) + '\n      </details>']
+        break
+
 # Figures 1a, 1b, ... in a row become one slider
 part = lambda o: re.match(r'<figure>.*?<figcaption><strong>Figure (\d+)([a-z])\b', o, re.S)
 i = 0
@@ -230,7 +238,7 @@ if refs and out[-1] == '<h2>References</h2>':
 if refs:
     start = out.index('<section class="references">')
     for i in range(start + 1, len(out)):
-        m = (re.match(r'<p class="reference">([^,(<]+?)\.? \((\d{4}[a-z]?)', out[i])  # an organisation
+        m = (re.match(r'<p class="reference">([^,(<]+?)\.? \((\d{4}[a-z]?|n\.d\.)', out[i])  # an organisation
              or re.match(r'<p class="reference">(.+?),.*?\((\d{4}[a-z]?)', out[i]))
         if not m:
             if out[i].startswith('<p class="reference">'):
@@ -238,7 +246,8 @@ if refs:
             continue
         name, year = m.groups()
         plain = unicodedata.normalize('NFKD', name).encode('ascii', 'ignore').decode().lower()
-        ref_id = 'ref-' + re.sub(r'[^a-z0-9]+', '-', plain).strip('-') + '-' + year
+        ref_id = 'ref-' + re.sub(r'[^a-z0-9]+', '-', plain).strip('-') + '-' + year.replace('.', '')
+        year = re.escape(year)
         while any(f'id="{ref_id}"' in o for o in out):
             ref_id += '-2'
         out[i] = out[i].replace('<p class="reference">', f'<p class="reference" id="{ref_id}">', 1)
@@ -259,9 +268,16 @@ if refs:
         # an organisation may be cited by its initials, e.g. (UN, 2026) for United Nations
         initials = ''.join(w[0] for w in name.split() if w[0].isupper()) if not given and ' ' in name else ''
         names = '(?:' + '|'.join(re.escape(n) for n in (name, initials) if n) + ')'
-        cite = re.compile(r'(?:(?<=<p>)|(?<![\w>-]))' + names + r'(?: et al\.| (?:and|&amp;) [^\s(,<]+)?(?: \(' + year + r'(?:, [^)<]*)?\)|, ' + year + r'(?!\w))(?![^<]*</a>)')
+        cite = re.compile(r'(?:(?<=<p>)|(?<![\w>-]))' + names + r'(?: et al\.| (?:and|&amp;) [^\s(,<]+(?: (?:of|[A-Z])[^\s(,<]*)*)?(?: \(' + year + r'(?:, [^)<]*)?\)|, ' + year + r'(?!\w))(?![^<]*</a>)')
+        # several years of one author, e.g. Hankook Research (2025, 2026): each year links to its own reference
+        several = re.compile(r'(' + names + r' \()(' + year + r')(?=(?:, \d{4}[a-z]?)+\))')
+        later = re.compile(r'(' + names + r' \(\d{4}[a-z]?</a>(?:, <a [^>]*>\d{4}[a-z]?</a>)*, )(' + year + r')(?=[,)])')
         found = 0
         for j in range(start):
+            if not out[j].startswith('<h2'):
+                out[j], n = several.subn(lambda c: f'<a class="cite" href="#{ref_id}">{c[1]}{c[2]}</a>', out[j])
+                out[j], k = later.subn(lambda c: f'{c[1]}<a class="cite" href="#{ref_id}">{c[2]}</a>', out[j])
+                found += n + k
             for pattern in (full_name, cite):
                 if pattern and not out[j].startswith('<h2'):
                     out[j], n = pattern.subn(lambda c: f'<a class="cite" href="#{ref_id}">{c[0]}</a>', out[j])

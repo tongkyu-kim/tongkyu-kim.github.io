@@ -427,7 +427,17 @@
   .popup-content {
     padding: 24px;
     margin: 10px;
+    max-width: none;
     max-height: 85vh;
+    box-sizing: border-box;
+  }
+
+  /* Small buttons: same look, larger area to tap */
+  .web-icon, .popup-icon, .doi-icon, .rev-icon, .list-icon, .news-icon { position: relative; }
+  .web-icon::after, .popup-icon::after, .doi-icon::after, .rev-icon::after, .list-icon::after, .news-icon::after {
+    content: "";
+    position: absolute;
+    inset: -11px -3px;
   }
   
   .popup-title {
