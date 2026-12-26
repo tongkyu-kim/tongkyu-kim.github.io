@@ -279,7 +279,7 @@ label, iso = re.fullmatch(r'(Updated )?(\d{4}-\d\d(?:-\d\d)?)', date).groups()
 day = datetime.date.fromisoformat(iso if len(iso) == 10 else iso + '-01')
 shown = f'{day:%B} {day.day}, {day.year}' if len(iso) == 10 else f'{day:%B %Y}'
 page = (blog / 'posts' / 'why-i-keep-a-blog.html').read_text(encoding='utf-8')  # navbar and frame
-page = re.sub(r'<title>.*?</title>', lambda m: f'<title>{html.escape(title)} - Donkee&#39;s Blog</title>', page)
+page = re.sub(r'<title>.*?</title>', lambda m: f'<title>{html.escape(title)} - donkee&#39;s Blog</title>', page)
 page = re.sub(r'<meta name="description"[^>]*>', lambda m: f'<meta name="description" content="{html.escape(summary)}">', page)
 page = re.sub(r'  <meta name="robots"[^\n]*\n', '', page)
 page = re.sub(r'(index\.html#\w+") class="active"', r'\1', page)

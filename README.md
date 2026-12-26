@@ -30,7 +30,7 @@ To publish, push to the `main` branch of a GitHub repository named `<your-userna
 /
 ├── index.html              # All CV content lives here
 ├── blog/
-│   ├── index.html          # Donkee's Blog: post cards, newest first, "Why I Choose to Keep a Blog" always last; BLOG subtabs filter by data-category
+│   ├── index.html          # donkee's Blog: post cards, newest first, "Why I Choose to Keep a Blog" always last; BLOG subtabs filter by data-category
 │   ├── posts/              # One HTML page per post
 │   └── images/             # Post cover images
 ├── src/
