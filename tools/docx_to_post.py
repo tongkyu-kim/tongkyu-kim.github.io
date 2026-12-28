@@ -29,7 +29,7 @@ from docx.table import Table
 from docx.text.hyperlink import Hyperlink
 from docx.text.paragraph import Paragraph
 from PIL import Image
-import related, version_assets
+import related, version_assets, share_tags
 
 # Links in the drafts that donkee replaced on the website
 REPLACED_LINKS = {
@@ -314,5 +314,6 @@ if thumbnail:
         index.write_text(listing, encoding='utf-8', newline='\r\n')
     print('thumbnail set on the card' if n else 'WARNING, thumbnail saved but there is no card yet in blog/index.html')
 related.main()
+share_tags.main()
 version_assets.main()
 print(f'{slug}: {images} images, {sum(o.startswith("<h2") for o in out)} headings, {len(out)} blocks')
