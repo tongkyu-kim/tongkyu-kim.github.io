@@ -162,7 +162,8 @@ body:not(.paged) .post-card-meta { font-size: calc(0.85rem - 1pt); }
      a window too short for that (a laptop with Windows display scaling) scrolls a little instead */
   .paged .post-grid { flex: 0 1 760px; min-height: calc(5 * 90px + 4 * 12px); grid-template-rows: repeat(5, minmax(90px, 1fr)); }
   .paged .post-card { display: flex; min-height: 0; align-items: stretch; }
-  .paged .post-card-image { flex: none; min-height: 0; aspect-ratio: 16 / 9; } /* as tall as the card, 16:9 */
+  .paged .post-card { height: 100%; }
+  .paged .post-card-image { flex: none; height: 100%; min-height: 0; aspect-ratio: 16 / 9; } /* as tall as the card, 16:9; an explicit height, since Safari does not size a stretched flex item from its aspect ratio */
   .paged .post-card-body { flex: 1; }
 }
 @media (min-width: 901px) and (min-height: 700px) and (max-height: 940px) {

@@ -102,11 +102,35 @@
   const links = [...row.querySelectorAll('a')];
   const topOf = section => section.getBoundingClientRect().top + window.scrollY;
 
+  // Animated here rather than with behavior: 'smooth', which Chrome and Edge on Windows
+  // turn into a jump when Windows "Animation effects" is off (common on work PCs and remote desktops)
+  let scrollFrame = 0;
+  function glideTo(top) {
+    const start = window.scrollY;
+    const end = Math.max(0, Math.min(top, document.documentElement.scrollHeight - window.innerHeight));
+    const distance = end - start;
+    if (Math.abs(distance) < 2) return;
+    const duration = Math.min(900, Math.max(350, Math.abs(distance) * 0.4));
+    const ease = p => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+    let began = null;
+    cancelAnimationFrame(scrollFrame);
+    const step = now => {
+      if (began === null) began = now;
+      const p = Math.min(1, (now - began) / duration);
+      window.scrollTo(0, start + distance * ease(p));
+      if (p < 1) scrollFrame = requestAnimationFrame(step);
+    };
+    scrollFrame = requestAnimationFrame(step);
+  }
+  // The reader's own wheel, touch or key stops the glide
+  ['wheel', 'touchstart', 'keydown'].forEach(type =>
+    window.addEventListener(type, () => cancelAnimationFrame(scrollFrame), { passive: true }));
+
   navbar.querySelectorAll('a[href^="#"]').forEach(link => link.addEventListener('click', event => {
     event.preventDefault();
     const id = link.getAttribute('href').slice(1);
     const top = id === 'profile' ? 0 : topOf(document.getElementById(id)) - navbar.offsetHeight - 20;
-    window.scrollTo({ top, behavior: 'smooth' });
+    glideTo(top);
   }));
 
   function highlight() {
