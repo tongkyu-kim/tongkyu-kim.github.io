@@ -1,5 +1,8 @@
 // Blog posts: sliding figures, and images that enlarge on click.
 
+// Citations scroll smoothly to their reference, also in browsers without :has() (see blog.css)
+document.documentElement.style.scrollBehavior = 'smooth';
+
 // Figures 1a, 1b, ...: a triangle on the right goes to the next one, a triangle on the left goes back
 document.querySelectorAll('.figure-slider').forEach(slider => {
   const track = slider.querySelector('.figure-track');
@@ -12,8 +15,7 @@ document.querySelectorAll('.figure-slider').forEach(slider => {
     arrow.className = 'figure-arrow ' + name;
     arrow.setAttribute('aria-label', (step > 0 ? 'Next' : 'Previous') + ' figure');
     arrow.addEventListener('click', () => {
-      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      track.scrollTo({ left: (current + step) * track.clientWidth, behavior: reduced ? 'auto' : 'smooth' });
+      track.scrollTo({ left: (current + step) * track.clientWidth, behavior: 'smooth' });
     });
     slider.append(arrow);
     return arrow;

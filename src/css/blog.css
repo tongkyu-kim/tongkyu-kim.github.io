@@ -97,6 +97,20 @@ body:not(.paged) .post-card-meta { font-size: calc(0.85rem - 1pt); }
   font-size: 0.85rem;
 }
 
+/* Tablets, and the category listings on any screen wider than a phone: the thumbnail is always 16:9 and
+   sized by the page width alone, never by the card's text, so every thumbnail on a page is the same size
+   and grows and shrinks smoothly with the window. A card with more text centres its thumbnail. */
+@media (min-width: 641px) {
+  .post-card { grid-template-columns: minmax(0, 34%) minmax(0, 1fr); align-items: center; }
+  .post-card-image { aspect-ratio: 16 / 9; min-height: 0; }
+  .post-card-body { align-self: stretch; }
+}
+@media (min-width: 641px) and (max-width: 900px) { /* tablets: a shorter card, closer to the thumbnail's height */
+  .post-card-body { padding: 16px 22px 12px; }
+  .post-card-body h2 { font-size: 1.3rem; }
+  .post-card-body p { -webkit-line-clamp: 2; }
+}
+
 /* Page numbers under the main listing, styled like the navbar subtabs */
 .blog-pages {
   display: flex;
@@ -141,11 +155,14 @@ body:not(.paged) .post-card-meta { font-size: calc(0.85rem - 1pt); }
 }
 @media (min-width: 901px) and (min-height: 700px) { /* shorter windows scroll */
   body.paged { height: 100vh; display: flex; flex-direction: column; }
-  .paged .blog-container { flex: 1; min-height: 0; display: flex; flex-direction: column; padding-bottom: 20px; }
+  .paged .blog-container { flex: 1; min-height: 0; display: flex; flex-direction: column; padding-bottom: 0; }
   .paged .blog-header, .paged .blog-pages { flex: none; }
-  .paged .post-grid { flex: 0 1 760px; min-height: 0; grid-template-rows: repeat(5, minmax(0, 1fr)); }
-  .paged .post-card { display: flex; min-height: 0; }
-  .paged .post-card-image { flex: none; min-height: 0; } /* as tall as the card, 16:9 */
+  .paged .blog-pages { padding-bottom: 20px; } /* the space under the page numbers, kept when the page scrolls */
+  /* Rows shrink with the window but never below 90px, so a thumbnail stays at least 158 x 88 px;
+     a window too short for that (a laptop with Windows display scaling) scrolls a little instead */
+  .paged .post-grid { flex: 0 1 760px; min-height: calc(5 * 90px + 4 * 12px); grid-template-rows: repeat(5, minmax(90px, 1fr)); }
+  .paged .post-card { display: flex; min-height: 0; align-items: stretch; }
+  .paged .post-card-image { flex: none; min-height: 0; aspect-ratio: 16 / 9; } /* as tall as the card, 16:9 */
   .paged .post-card-body { flex: 1; }
 }
 @media (min-width: 901px) and (min-height: 700px) and (max-height: 940px) {
@@ -252,7 +269,8 @@ body:not(.paged) .post-card-meta { font-size: calc(0.85rem - 1pt); }
 .reference { scroll-margin-top: 30vh; }
 .reference:target { animation: mark-reference 2.5s ease-out; }
 @keyframes mark-reference { from, 40% { background: #dbe1e4; } to { background: transparent; } }
-@media (prefers-reduced-motion: no-preference) { html:has(.post) { scroll-behavior: smooth; } }
+/* Smooth on every computer: not tied to the system's reduce-motion setting, which many Windows PCs have on */
+html:has(.post) { scroll-behavior: smooth; }
 
 /* Related readings: a row of up to four square boxes, written by tools/related.py */
 .related {

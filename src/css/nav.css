@@ -76,3 +76,52 @@ html { overflow-y: scroll; }
   .navbar-content { width: 90vw; }
   .navbar .has-sections:first-child .tab-sections { display: none; } /* no ABOUT subtabs on phones and tablets */
 }
+
+/* Phones: the subtab row hangs below the navbar over the page, so folding it does not move the page.
+   nav.js folds it (.folded) when it is not being used; a tap on the navbar or the arrow brings it back. */
+.nav-fold-item { display: none; }
+@media (max-width: 640px) {
+  .navbar .open .tab-sections {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 0 5vw;
+    background: #f2f2f0;
+    border-bottom: 1px solid #cccccc;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: clip-path 0.25s ease, opacity 0.25s ease, visibility 0s;
+    clip-path: inset(0 0 -8px 0);
+  }
+  .navbar.folded .open .tab-sections {
+    pointer-events: none; /* taps go to the page at once, not to the fading row */
+    opacity: 0;
+    visibility: hidden;
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 0.25s ease, opacity 0.25s ease, visibility 0s 0.25s;
+  }
+  .nav-fold-item { display: block; margin-left: auto; }
+  .nav-fold {
+    display: block;
+    width: 36px;
+    height: 36px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: none;
+    color: #5e717d;
+    cursor: pointer;
+  }
+  .nav-fold::before {
+    content: '';
+    display: block;
+    width: 8px;
+    height: 8px;
+    margin: 10px auto 0;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(225deg); /* points up: the row is open */
+    transition: transform 0.25s ease, margin 0.25s ease;
+  }
+  .navbar.folded .nav-fold::before { margin-top: 6px; transform: rotate(45deg); } /* points down: tap to open */
+}

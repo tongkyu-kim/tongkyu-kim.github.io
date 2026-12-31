@@ -31,7 +31,7 @@
   tabs.forEach(link => link.addEventListener('click', event => {
     if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     if (slides.length) { event.preventDefault(); return; }
-    if (link.parentElement === openGroup || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (link.parentElement === openGroup) return;
     event.preventDefault();
     slideTo(link);
   }));
@@ -45,6 +45,54 @@
     activeLinks().forEach(link => link.classList.remove('active'));
     before.forEach(link => link.classList.add('active'));
   });
+
+  // --- Phones: the BLOG subtab row folds away when it is not being used ---
+  // It shows when the page opens, folds after a few seconds untouched or when the page scrolls,
+  // and comes back with a light tap anywhere on the navbar (or on the small arrow).
+  const phone = matchMedia('(max-width: 640px)');
+  const subtabRow = openGroup && openGroup.querySelector('.tab-sections');
+  if (subtabRow && getComputedStyle(subtabRow).display !== 'none') {
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'nav-fold';
+    toggle.setAttribute('aria-label', 'Show or hide the blog categories');
+    const item = document.createElement('li');
+    item.className = 'nav-fold-item';
+    item.append(toggle);
+    navbar.querySelector('.navbar-content > ul').append(item);
+    const WAIT = 3000;
+    let timer = 0;
+    let lastY = window.scrollY;
+    const fold = () => {
+      clearTimeout(timer);
+      navbar.classList.add('folded');
+      toggle.setAttribute('aria-expanded', 'false');
+    };
+    const unfold = () => {
+      navbar.classList.remove('folded');
+      toggle.setAttribute('aria-expanded', 'true');
+      clearTimeout(timer);
+      timer = setTimeout(fold, WAIT);
+    };
+    navbar.addEventListener('click', event => {
+      if (!phone.matches) return;
+      if (event.target.closest('.nav-fold')) { navbar.classList.contains('folded') ? unfold() : fold(); return; }
+      if (navbar.classList.contains('folded') && !event.target.closest('a')) unfold();
+    });
+    ['pointerdown', 'touchstart', 'scroll'].forEach(type => subtabRow.addEventListener(type, () => {
+      if (phone.matches && !navbar.classList.contains('folded')) unfold(); // using the row keeps it open
+    }, { passive: true, capture: true }));
+    window.addEventListener('scroll', () => {
+      if (phone.matches && Math.abs(window.scrollY - lastY) > 8 && !navbar.classList.contains('folded')) fold();
+      lastY = window.scrollY;
+    }, { passive: true });
+    // Choosing a category keeps the row open a moment; other # links (citations in a post) do not open it
+    window.addEventListener('hashchange', () => {
+      if (phone.matches && [...subtabRow.querySelectorAll('a')].some(link => link.hash === location.hash)) unfold();
+    });
+    phone.addEventListener('change', () => { if (phone.matches) unfold(); else { clearTimeout(timer); navbar.classList.remove('folded'); } });
+    if (phone.matches) unfold();
+  }
 
   if (!document.getElementById('profile')) return; // the rest is for index.html only
 
