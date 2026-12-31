@@ -112,16 +112,19 @@ html { overflow-y: scroll; }
     color: #5e717d;
     cursor: pointer;
   }
-  .nav-fold::before {
+  /* A plus when the row is folded (tap to open), a minus when it is open (tap to close) */
+  .nav-fold { position: relative; }
+  .nav-fold::before, .nav-fold::after {
     content: '';
-    display: block;
-    width: 8px;
-    height: 8px;
-    margin: 10px auto 0;
-    border: solid currentColor;
-    border-width: 0 2px 2px 0;
-    transform: rotate(225deg); /* points up: the row is open */
-    transition: transform 0.25s ease, margin 0.25s ease;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 14px;
+    height: 2px;
+    margin: -1px 0 0 -7px;
+    background: currentColor;
+    transition: transform 0.25s ease;
   }
-  .navbar.folded .nav-fold::before { margin-top: 6px; transform: rotate(45deg); } /* points down: tap to open */
+  .nav-fold::after { transform: rotate(0deg); }                  /* open: the two bars lie on top of each other, a minus */
+  .navbar.folded .nav-fold::after { transform: rotate(90deg); }  /* folded: the second bar stands up, a plus */
 }
